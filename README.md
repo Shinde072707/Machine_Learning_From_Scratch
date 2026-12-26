@@ -100,7 +100,7 @@ Supervised Learning uses labeled datasets to learn relationships between input f
 | No. | Algorithm | Status |
 |---:|---|---|
 | 01 | Simple Linear Regression | Completed |
-| 02 | Multiple Linear Regression | Planned |
+| 02 | Multiple Linear Regression | Completed |
 | 03 | Polynomial Regression | Planned |
 | 04 | Decision Tree Regression | Planned |
 | 05 | Random Forest Regression | Planned |
