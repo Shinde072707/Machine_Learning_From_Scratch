@@ -2,28 +2,30 @@
 
 ## 📌 Project Overview
 
-This project focuses on predicting manufacturing product quality using **Polynomial Regression**, a machine learning technique capable of capturing nonlinear relationships between manufacturing parameters and product quality.
+This project focuses on predicting manufacturing product quality using **Polynomial Regression**, a supervised machine learning algorithm that helps capture nonlinear relationships between manufacturing parameters and product quality.
 
 The objective is to analyze manufacturing parameters such as temperature, pressure, material fusion, and material transformation to understand their impact on the final quality rating.
 
-The project includes data cleaning, exploratory data analysis (EDA), feature engineering, polynomial feature transformation, model training, and performance evaluation.
+The project covers data preprocessing, exploratory data analysis (EDA), feature engineering, polynomial feature transformation, model training, and performance evaluation.
 
 ## 🎯 Project Objectives
 
 - Analyze the relationship between manufacturing parameters and product quality.
-- Perform univariate, bivariate, and multivariate analysis.
+- Perform Univariate, Bivariate, and Multivariate Analysis.
 - Identify and handle outliers using the IQR method.
 - Understand nonlinear relationships between independent variables and the target.
-- Build a Polynomial Regression model.
+- Implement Polynomial Regression.
 - Evaluate model performance using regression metrics and cross-validation.
 
 ## 📂 Dataset Information
 
-- **Dataset Size:** 3,957 rows
-- **Total Columns:** 6
-- **Problem Type:** Supervised Machine Learning
-- **ML Task:** Regression
-- **Target Variable:** Quality Rating
+| Information | Details |
+|---|---|
+| Dataset Size | 3,957 rows |
+| Total Features | 5 Independent Features |
+| Target Variable | Quality Rating |
+| Problem Type | Supervised Learning |
+| ML Task | Regression |
 
 ### Features Description
 
@@ -32,11 +34,11 @@ The project includes data cleaning, exploratory data analysis (EDA), feature eng
 | Temperature (°C) | Manufacturing temperature |
 | Pressure (kPa) | Manufacturing pressure |
 | Temperature × Pressure | Interaction between temperature and pressure |
-| Material Fusion Metric | Measures material fusion characteristics |
-| Material Transformation Metric | Measures material transformation characteristics |
-| Quality Rating | Target variable representing product quality |
+| Material Fusion Metric | Material fusion characteristics |
+| Material Transformation Metric | Material transformation characteristics |
+| Quality Rating | Target variable |
 
-## 🛠️ Technologies & Libraries Used
+## 🛠️ Technologies & Libraries
 
 - Python
 - NumPy
@@ -44,25 +46,25 @@ The project includes data cleaning, exploratory data analysis (EDA), feature eng
 - Matplotlib
 - Seaborn
 - Scikit-learn
-- Jupyter Notebook / Kaggle
+- Jupyter Notebook
 
 ## 🔍 Project Workflow
 
 ### 1. Data Loading and Inspection
 
 - Loaded the manufacturing dataset.
-- Examined dataset dimensions and structure.
+- Examined dataset shape and structure.
 - Checked data types and missing values.
-- Identified duplicate records.
-- Performed initial statistical analysis.
+- Checked duplicate records.
+- Performed statistical analysis.
 
 ### 2. Data Cleaning and Preprocessing
 
 - Checked missing values.
 - Examined duplicate records.
 - Applied the Interquartile Range (IQR) method for outlier detection.
-- Removed 6 outliers from the `Temperature × Pressure` feature.
-- Retained target-variable outliers.
+- Removed outliers from the `Temperature × Pressure` feature.
+- Retained target-variable observations.
 
 ### 3. Exploratory Data Analysis (EDA)
 
@@ -73,11 +75,21 @@ Analyzed individual feature distributions using:
 - Distribution plots
 - Boxplots
 
-#### B. Bivariate Analysis
+![Univariate Analysis](image/univariate_analysis.webp)
 
-Examined relationships between individual manufacturing parameters and Quality Rating using scatter plots.
+#### B. Outlier Detection
 
-#### C. Multivariate Analysis
+Used boxplots to identify potential outliers in numerical features.
+
+![Outlier Detection](image/univariate_boxplot.webp)
+
+#### C. Bivariate Analysis
+
+Analyzed relationships between manufacturing parameters and Quality Rating using scatter plots.
+
+![Bivariate Analysis](image/bivariate_analysis.webp)
+
+#### D. Multivariate Analysis
 
 Performed:
 - Correlation heatmap
@@ -85,47 +97,52 @@ Performed:
 - Feature relationship analysis
 - Multicollinearity investigation
 
+**Correlation Heatmap**
+
+![Correlation Heatmap](image/multivariate_correlation_heatmap.webp)
+
+**Pairplot Analysis**
+
+![Pairplot Analysis](image/multivariate_pairplot.webp)
+
 ### 4. Feature Engineering
 
-Used existing manufacturing interaction and material metrics:
+Used manufacturing interaction and material metrics to represent relationships between manufacturing parameters.
 
 - Temperature × Pressure
 - Material Fusion Metric
 - Material Transformation Metric
 
-These features help capture relationships between manufacturing parameters.
-
 ### 5. Polynomial Feature Transformation
 
-Applied `PolynomialFeatures` to transform the original input features into polynomial combinations.
+Applied `PolynomialFeatures` to generate polynomial combinations of the input features.
 
-**Polynomial Degree:** 3
-
-This allows Linear Regression to learn more complex nonlinear relationships between input variables and the target.
+- Polynomial Degree: 3
+- Captures nonlinear relationships.
+- Generates interaction and higher-order features.
 
 ### 6. Model Training
 
-Implemented a machine learning pipeline consisting of:
+Implemented Polynomial Regression using:
 
 1. Polynomial Feature Transformation
 2. Feature Scaling using StandardScaler
 3. Linear Regression
 
 **Train-Test Split:**
-- Training: 80%
-- Testing: 20%
+- Training Data: 80%
+- Testing Data: 20%
 - Random State: 42
-
-The scaler was fitted using training data only to prevent data leakage.
 
 ### 7. Model Evaluation
 
-Evaluated the regression model using:
+Evaluated the model using:
 
+- Training R² Score
+- Testing R² Score
 - Mean Absolute Error (MAE)
 - Mean Squared Error (MSE)
 - Root Mean Squared Error (RMSE)
-- R² Score
 - 5-Fold Cross-Validation
 
 ## 📊 Model Performance
@@ -134,46 +151,10 @@ Evaluated the regression model using:
 |---|---:|
 | Training R² Score | 0.9969 |
 | Testing R² Score | 0.9968 |
-| MAE | 0.5578 |
-| RMSE | 0.7230 |
-| Mean Cross-Validation R² | 0.9967 |
+| Mean CV R² Score | 0.9967 |
 | CV Standard Deviation | 0.000427 |
 
-The model achieved a high R² score on both training and testing datasets, with consistent cross-validation performance.
-
-## 📈 Visualizations
-
-The following visualizations were created during exploratory data analysis.
-
-### 1. Univariate Analysis
-
-Examined individual feature distributions and their statistical characteristics.
-
-![Univariate Analysis](images/univariate_analysis.webp)
-
-### 2. Outlier Detection
-
-Used boxplots to identify potential outliers in manufacturing features and Quality Rating.
-
-![Outlier Detection](images/univariate_boxplot.webp)
-
-### 3. Bivariate Analysis
-
-Analyzed the relationships between manufacturing features and Quality Rating.
-
-![Bivariate Analysis](images/bivariate_analysis.webp)
-
-### 4. Correlation Heatmap
-
-Analyzed correlations between manufacturing parameters and identified strong relationships among certain independent variables.
-
-![Correlation Heatmap](images/multivariate_correlation_heatmap.webp)
-
-### 5. Pairplot Analysis
-
-Visualized pairwise relationships and nonlinear patterns between manufacturing parameters and Quality Rating.
-
-![Pairplot Analysis](images/multivariate_pairplot.webp)
+The model achieved consistent training, testing, and cross-validation R² scores, indicating strong predictive performance on the evaluated dataset.
 
 ## 💡 Key Findings
 
@@ -183,7 +164,7 @@ Visualized pairwise relationships and nonlinear patterns between manufacturing p
 - Material Transformation Metric has a negative correlation with Quality Rating (-0.58).
 - Temperature and Material Fusion Metric have a strong positive correlation (0.97).
 - Material Fusion and Material Transformation Metrics are highly correlated (0.98).
-- Polynomial feature transformation helps capture nonlinear relationships in the dataset.
+- Polynomial feature transformation helps capture nonlinear patterns.
 
 ## 🧠 Skills Demonstrated
 
@@ -199,10 +180,15 @@ Visualized pairwise relationships and nonlinear patterns between manufacturing p
 - Cross-Validation
 - Machine Learning Pipeline Development
 
-## 🔗 Project Link
+## 🔗 Project Links
 
-**Kaggle Notebook:**  
+**Kaggle Notebook:**
+
 [Manufacturing Quality Prediction Using Polynomial Regression](https://www.kaggle.com/code/shindeshubhamgajanan/manufacturing-quality-prediction-using-polynomial)
+
+**GitHub Repository:**
+
+[Machine Learning From Scratch](https://github.com/Shinde072707/Machine_Learning_From_Scratch)
 
 ## 👨‍💻 Author
 
